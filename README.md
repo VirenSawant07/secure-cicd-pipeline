@@ -1,4 +1,5 @@
 # 🛡️ Secure CI/CD Pipeline with Automated Vulnerability Scanning
+[![DevSecOps Pipeline](https://github.com/VirenSawant07/secure-cicd-pipeline/actions/workflows/devsecops-pipeline.yml/badge.svg)](https://github.com/VirenSawant07/secure-cicd-pipeline/actions/workflows/devsecops-pipeline.yml)
 
 A production-grade DevSecOps reference project demonstrating how to integrate automated security scanning into every stage of a CI/CD pipeline using GitHub Actions.
 
