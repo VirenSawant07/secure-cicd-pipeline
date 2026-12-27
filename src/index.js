@@ -8,6 +8,9 @@ const rateLimit = require('express-rate-limit');
 const healthRouter = require('./routes/health');
 const infoRouter = require('./routes/info');
 
+// DEMO ONLY: this token is fake. It is here so the secret scan has something to catch.
+// GITHUB_TOKEN=ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef01234
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
