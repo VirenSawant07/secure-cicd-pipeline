@@ -1,5 +1,5 @@
 # ── Stage 1: Builder ─────────────────────────────────────────────
-FROM node:20-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -9,12 +9,14 @@ RUN npm ci --omit=dev --ignore-scripts
 COPY src/ ./src/
 
 # ── Stage 2: Production ─────────────────────────────────────────
-FROM node:20-alpine AS production
+FROM node:26-alpine AS production
 
-LABEL maintainer="devsecops-team" \
-      org.opencontainers.image.title="secure-cicd-app" \
+LABEL org.opencontainers.image.title="secure-cicd-app" \
       org.opencontainers.image.description="Secure CI/CD Pipeline Demo" \
-      org.opencontainers.image.source="https://github.com/example/secure-cicd-pipeline"
+      org.opencontainers.image.source="https://github.com/VirenSawant07/secure-cicd-pipeline"
+
+# npm is only needed to install dependencies; removing it drops its bundled packages (and their CVEs)
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 # Create non-root user
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup

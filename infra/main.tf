@@ -105,11 +105,14 @@ resource "aws_security_group" "ecs_service" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  # The task has to reach ECR and CloudWatch over HTTPS, and their public IPs are not fixed.
+  # Accepted risk: any destination, but only on port 443. VPC endpoints would remove it, at a monthly cost.
+  #trivy:ignore:AWS-0104
   egress {
-    description = "Allow all outbound traffic"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
+    description = "HTTPS to AWS APIs (ECR, CloudWatch)"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
 }

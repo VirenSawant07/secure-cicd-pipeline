@@ -39,8 +39,7 @@ describe('GET /api/v1/info', () => {
     const { statusCode, body } = await request('/api/v1/info');
     assert.equal(statusCode, 200);
     assert.equal(body.name, 'secure-cicd-app');
-    assert.ok(body.version);
-    assert.equal(body.internalSecret, undefined);
+    assert.deepEqual(Object.keys(body).sort(), ['description', 'environment', 'name', 'version']);
   });
 });
 
