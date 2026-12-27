@@ -8,11 +8,6 @@ const rateLimit = require('express-rate-limit');
 const healthRouter = require('./routes/health');
 const infoRouter = require('./routes/info');
 
-// ---------------------------------------------------------------
-// TODO: Remove before prod — AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
-// GITHUB_TOKEN=ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef01234
-// ---------------------------------------------------------------
-
 const app = express();
 const PORT = process.env.PORT || 3000;
 
